@@ -1,0 +1,46 @@
+{
+  "seed": 42,
+  "device": "cuda",
+  "out_dir": "runs/sncar_default",
+  "dataset": {
+    "name": "multiwoz21",
+    "train_path": "data/multiwoz21_train.jsonl",
+    "valid_path": "data/multiwoz21_valid.jsonl",
+    "test_path": "data/multiwoz21_test.jsonl",
+    "num_classes": 20,
+    "max_len": 256,
+    "pad_id": 0,
+    "vocab_size": 50000
+  },
+  "predictors": {
+    "freeze": false,
+    "pool": [
+      { "name": "bilstm", "ckpt": "", "kwargs": { "embed_dim": 128, "hidden_dim": 128, "dropout": 0.1 } },
+      { "name": "sasrec", "ckpt": "", "kwargs": { "model_dim": 128, "num_heads": 4, "num_layers": 2, "ff_dim": 256, "dropout": 0.1 } },
+      { "name": "bert4rec", "ckpt": "", "kwargs": { "model_dim": 128, "num_heads": 4, "num_layers": 2, "ff_dim": 256, "dropout": 0.1 } }
+    ]
+  },
+  "sncar": {
+    "D": 128,
+    "alpha_calibration": "sigmoid",
+    "learnable_lambdas": true,
+    "lambda_init": { "lambda_alpha": 1.0, "lambda_pos": 1.0, "lambda_neg": 1.0 },
+    "rho_init": "uniform"
+  },
+  "train": {
+    "batch_size": 64,
+    "epochs": 10,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "entropy_coeff": 0.0,
+    "early_stop_patience": 3,
+    "num_workers": 0
+  },
+  "eval": {
+    "report_macro_f1": true,
+    "disagreement_quartiles": 4,
+    "batch_size": 128,
+    "amazon_deceptive_eval": false,
+    "amazon_deceptive_field": "is_deceptive"
+  }
+}

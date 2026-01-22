@@ -1,0 +1,15 @@
+{
+  "dataset": "amazon",
+  "example": {
+    "id": "sess_8891_step_12",
+    "tokens": [11, 203, 91, 880, 17],
+    "label": 21,
+    "meta": {
+      "session_id": "sess_8891",
+      "step": 12,
+      "last_action_category": "add_to_cart",
+      "is_deceptive": true
+    }
+  },
+  "deceptive_rule": "Use meta.is_deceptive to indicate deceptive last-action scenarios."
+}

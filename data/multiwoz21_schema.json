@@ -1,0 +1,13 @@
+{
+  "dataset": "multiwoz21",
+  "example": {
+    "id": "dlg_000123_turn_07",
+    "tokens": [101, 3052, 2023, 3185, 102, 0, 0],
+    "label": 3,
+    "meta": {
+      "dialogue_id": "dlg_000123",
+      "turn_id": 7,
+      "domain": "hotel"
+    }
+  }
+}

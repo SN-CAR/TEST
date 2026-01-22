@@ -1,0 +1,16 @@
+{
+  "format": "JSONL",
+  "required_fields": {
+    "id": "string",
+    "tokens": "list[int] (pre-tokenized ids)",
+    "label": "int (0..C-1)"
+  },
+  "optional_fields": {
+    "meta": "dict, any extra fields used for analysis"
+  },
+  "notes": [
+    "tokens must already be integer ids; this project does not include tokenizer scripts.",
+    "pad_id should match configs.*.json (default 0).",
+    "For Amazon deceptive evaluation, set meta.is_deceptive as boolean per sample."
+  ]
+}
